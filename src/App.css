@@ -326,18 +326,28 @@
   border-radius: 14px;
   border: 1px solid var(--card-border);
   background: color-mix(in srgb, var(--text) 4%, transparent);
-  opacity: 0.55;
-  transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  opacity: 0.42;
+  filter: grayscale(0.25);
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 .ultimate__board--active {
   opacity: 1;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  filter: none;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 8px 20px color-mix(in srgb, var(--accent) 18%, transparent);
   transform: translateY(-1px);
 }
 
 .ultimate__board--done {
-  opacity: 0.85;
+  opacity: 0.8;
+  filter: none;
 }
 
 .ultimate__board--meta-win {
