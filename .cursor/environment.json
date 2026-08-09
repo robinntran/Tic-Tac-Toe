@@ -1,0 +1,16 @@
+{
+  "name": "Tic-Tac-Toe",
+  "install": "npm ci",
+  "ports": [
+    {
+      "name": "Vite dev server",
+      "port": 5173
+    }
+  ],
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ]
+}

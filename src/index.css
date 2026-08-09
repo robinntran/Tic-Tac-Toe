@@ -1,0 +1,51 @@
+:root {
+  --ink: #10140f;
+  --ink-soft: #1a2218;
+  --paper: #f3f0e6;
+  --paper-dim: #d9d4c4;
+  --muted: #8a8778;
+  --line: rgba(243, 240, 230, 0.18);
+  --line-strong: rgba(243, 240, 230, 0.42);
+  --x: #e8ff6a;
+  --o: #ff8f5a;
+  --danger: #ff5d5d;
+  --glow: rgba(232, 255, 106, 0.16);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --board: min(86vw, 360px);
+  --ultimate: min(92vw, 480px);
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
