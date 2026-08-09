@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+  --ink: #14261f;
+  --ink-soft: #2a4538;
+  --mist: #e8f0ea;
+  --fog: #d5e4d9;
+  --leaf: #3d7a5c;
+  --leaf-deep: #24543c;
+  --gold: #c9a227;
+  --gold-hot: #e0b93a;
+  --coral: #d4654a;
+  --board: #1a3228;
+  --line: rgba(232, 240, 234, 0.18);
+  --mark-x: #f3f7f4;
+  --mark-o: #f0c94d;
+  --win-glow: rgba(224, 185, 58, 0.55);
+  --radius: 18px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --shadow: 0 24px 60px rgba(20, 38, 31, 0.28);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--mist);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
