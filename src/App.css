@@ -1,0 +1,440 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.5rem 1rem 2rem;
+  overflow: hidden;
+}
+
+.shell {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.75rem;
+  border-radius: 28px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  animation: shell-in 0.45s ease both;
+}
+
+.shell--wide {
+  max-width: 560px;
+}
+
+@keyframes shell-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  background: linear-gradient(120deg, var(--x), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header h1 {
+  margin: 0.35rem 0 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.score.active {
+  transform: translateY(-2px);
+}
+
+.score--x.active {
+  border-color: var(--x);
+}
+
+.score--o.active {
+  border-color: var(--o);
+}
+
+.score__label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.score__value {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.score--x .score__value {
+  color: var(--x);
+}
+
+.score--o .score__value {
+  color: var(--o);
+}
+
+.status {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  min-height: 1.55rem;
+  margin: 0.2rem 0 1rem;
+}
+
+.status--win-X {
+  color: var(--x);
+}
+
+.status--win-O {
+  color: var(--o);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  aspect-ratio: 1;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  aspect-ratio: 1;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 10vw, 2.8rem);
+  font-weight: 800;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cell:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell--X {
+  color: var(--x);
+}
+
+.cell--O {
+  color: var(--o);
+}
+
+.cell__mark {
+  display: inline-block;
+  animation: mark-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes mark-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cell--win {
+  background: var(--win-glow);
+  box-shadow: 0 0 0 2px var(--accent) inset;
+  animation: win-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes win-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+.controls {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.chip {
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chip--active {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+}
+
+.select {
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text);
+}
+
+.controls__toggles {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.icon-btn {
+  flex: 1;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.icon-btn[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Ultimate board */
+.ultimate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.ultimate__board {
+  position: relative;
+  padding: 0.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  opacity: 0.42;
+  filter: grayscale(0.25);
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.ultimate__board--active {
+  opacity: 1;
+  filter: none;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 8px 20px color-mix(in srgb, var(--accent) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+.ultimate__board--done {
+  opacity: 0.8;
+  filter: none;
+}
+
+.ultimate__board--meta-win {
+  animation: win-pulse 0.9s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.ultimate__cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+}
+
+.ultimate .cell {
+  border-radius: 8px;
+  font-size: clamp(0.85rem, 3.2vw, 1.15rem);
+}
+
+.ultimate__winner-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 1;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  border-radius: 12px;
+  animation: mark-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.ultimate__board--won-X .ultimate__winner-mark {
+  color: var(--x);
+}
+
+.ultimate__board--won-O .ultimate__winner-mark {
+  color: var(--o);
+}
+
+/* Confetti */
+.confetti {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.confetti__piece {
+  position: absolute;
+  top: -12px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(720deg);
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 520px) {
+  .shell {
+    padding: 1.25rem;
+    border-radius: 22px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell,
+  .cell__mark,
+  .cell--win,
+  .ultimate__winner-mark,
+  .confetti__piece {
+    animation: none !important;
+  }
+}
